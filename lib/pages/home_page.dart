@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../services/supabase_service.dart';
 import '../widgets/app_shell.dart';
-import '../widgets/service_status.dart';
 import '../widgets/status_step.dart';
 
 class HomePage extends StatefulWidget {

@@ -33,7 +33,7 @@ class ServiceService {
     final rows = await db.from('servis').select().order('kode');
     return rows
         .map<ServiceRecord>(
-          (row) => ServiceRecord.fromMap(row as Map<String, dynamic>),
+          (row) => ServiceRecord.fromMap(row),
         )
         .toList();
   }
