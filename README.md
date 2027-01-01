@@ -60,3 +60,10 @@ Catatan: Flutter SDK tidak otomatis tersedia pada semua build image Vercel. Guna
 - Gunakan hanya Supabase anon/public key di sisi klien.
 - RLS membatasi insert/update/delete hanya untuk user yang terdaftar di `admin_users`.
 - Tabel servis tidak menyimpan nama maupun nomor HP pelanggan.
+
+## Pengembangan Fitur
+
+Branch: fitur-ui
+
+Pengembangan dan pengujian fitur ServisTrack
+dilakukan melalui branch fitur-ui.
