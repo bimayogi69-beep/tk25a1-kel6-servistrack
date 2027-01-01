@@ -1,5 +1,6 @@
+
 import 'package:flutter_test/flutter_test.dart';
-import 'package:servistrack/main.dart';
+import 'package:servistrack/widgets/service_status.dart';
 
 void main() {
   test('status hanya boleh maju satu tahap', () {
