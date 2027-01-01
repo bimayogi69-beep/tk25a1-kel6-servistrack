@@ -1,62 +1,127 @@
 # ServisTrack — Kelompok 6
-Aplikasi pemantauan status servis komputer berbasis Flutter Web, Supabase, dan GoRouter.
 
-## Anggota
-- 250104005 — Bimantara Yogie Pratama
-- 250104027 — Gusti Fardan
-- 250104010 — Yesi Mawardita
+**Aplikasi Pemantauan Status Servis Komputer dan Laptop Berbasis Web**
 
-## Fitur
-- Beranda dan pencarian kode servis.
-- Detail servis tanpa menampilkan nama/nomor HP pelanggan.
-- Login admin melalui Supabase Auth.
-- Dashboard, tambah, edit, dan hapus data servis.
-- Perubahan status berurutan: diterima → dikerjakan → selesai → diambil.
-- Tema dark mode dan halaman 404.
+ServisTrack merupakan aplikasi berbasis Flutter Web yang dirancang untuk membantu pelanggan memantau perkembangan proses perbaikan komputer atau laptop berdasarkan kode servis. Aplikasi ini juga menyediakan halaman administrasi bagi petugas untuk mengelola data servis dan memperbarui status pengerjaan secara terstruktur.
 
-## Persiapan Supabase
-1. Buat project di Supabase.
-2. Buka SQL Editor dan jalankan seluruh isi `supabase.sql`.
-3. Buka Authentication > Users, buat akun admin (email dan password).
-4. Salin UUID user admin, lalu jalankan `INSERT INTO public.admin_users (user_id) VALUES ('UUID-USER-ADMIN');`.
-5. Salin Project URL dan anon/public key dari Project Settings > API.
+## Demo Aplikasi
 
-## Menjalankan lokal
-Pastikan Flutter SDK dan Chrome tersedia.
+- **Production:** https://tk25a1-kel6-servistrack-peach.vercel.app
+- **GitHub Repository:** https://github.com/bimayogi69-beep/tk25a1-kel6-servistrack
+- **Preview Branch:** `fitur-ui`
+
+## Identitas Kelompok
+
+**Kelompok 6 — Universitas Duta Bangsa Surakarta**
+
+| NIM | Nama Anggota |
+|---|---|
+| 250104005 | Bimantara Yogie Pratama |
+| 250104027 | Gusti Fardan |
+| 250104010 | Yesi Mawardita |
+
+## Teknologi yang Digunakan
+
+- **Flutter:** Framework pengembangan antarmuka aplikasi.
+- **Dart:** Bahasa pemrograman utama.
+- **Supabase:** Database, autentikasi, dan pengelolaan data.
+- **GoRouter:** Pengaturan navigasi dan routing aplikasi.
+- **Vercel:** Platform deployment aplikasi web.
+- **Git & GitHub:** Pengelolaan versi dan kolaborasi kode.
+
+## Fitur Aplikasi
+
+### 1. Halaman Pelanggan
+- Menampilkan halaman utama ServisTrack.
+- Pencarian status servis menggunakan kode servis.
+- Menampilkan detail perangkat dan keluhan.
+- Menampilkan perkiraan biaya servis.
+- Menampilkan tahapan perkembangan pengerjaan.
+- Melindungi privasi pelanggan dengan tidak menampilkan nama dan nomor telepon.
+
+### 2. Halaman Administrator
+- Login administrator menggunakan Supabase Authentication.
+- Dashboard untuk melihat seluruh data servis.
+- Menambahkan data servis baru.
+- Mengedit informasi servis.
+- Menghapus data servis.
+- Memperbarui status pengerjaan servis.
+
+### 3. Alur Status Servis
+
+Status pengerjaan terdiri dari empat tahapan:
+
+1. Diterima
+2. Dikerjakan
+3. Selesai
+4. Diambil
+
+### 4. Fitur Pendukung
+- Tampilan dark mode.
+- Navigasi menggunakan GoRouter.
+- Halaman 404 untuk rute yang tidak ditemukan.
+- Validasi akses administrator.
+- Pengelolaan data menggunakan Supabase.
+
+## Persiapan dan Konfigurasi Supabase
+
+Sebelum menjalankan aplikasi, siapkan project Supabase dengan langkah berikut:
+
+1. Buat project baru di Supabase.
+2. Buka menu SQL Editor.
+3. Jalankan seluruh perintah SQL yang terdapat pada file `supabase.sql`.
+4. Buka menu Authentication → Users.
+5. Buat akun administrator menggunakan email dan password.
+6. Salin UUID pengguna administrator.
+7. Jalankan perintah SQL berikut dengan mengganti UUID sesuai akun administrator:
+
+```sql
+INSERT INTO public.admin_users (user_id)
+VALUES ('UUID-USER-ADMIN');
+```
+
+8. Buka Project Settings → API Keys.
+9. Salin Project URL dan anon/public key untuk konfigurasi aplikasi.
+
+**Catatan:** Jangan menggunakan atau memasukkan `service_role` key ke dalam aplikasi Flutter.
+
+## Menjalankan Aplikasi Secara Lokal
+
+### Persyaratan
+- Flutter SDK.
+- Dart SDK.
+- Google Chrome.
+- Git.
+
+### Instalasi Dependensi
 
 ```bash
 flutter pub get
-flutter run -d chrome \
-  --dart-define=SUPABASE_URL=https://PROJECT_ID.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=SUPABASE_ANON_PUBLIC_KEY
 ```
 
-## Build web
+### Menjalankan Aplikasi
+
+Gunakan perintah berikut dan sesuaikan URL serta public key Supabase:
+
+```powershell
+flutter run -d chrome --dart-define=SUPABASE_URL=https://PROJECT_ID.supabase.co --dart-define=SUPABASE_ANON_KEY=SUPABASE_ANON_PUBLIC_KEY
+```
+
+## Pengujian Aplikasi
+
+Pengujian dilakukan menggunakan Flutter Test.
+
+Jalankan perintah:
+
 ```bash
-flutter build web --release \
-  --dart-define=SUPABASE_URL=https://PROJECT_ID.supabase.co \
-  --dart-define=SUPABASE_ANON_KEY=SUPABASE_ANON_PUBLIC_KEY
+flutter test
 ```
-Hasil build berada di `build/web`.
 
-## Deployment Vercel via GitHub
-1. Push repository ke GitHub dengan nama `tk25a1-kel6-servistrack` dan visibility Public.
-2. Hubungkan repository tersebut ke Vercel.
-3. Untuk konfigurasi build, gunakan Flutter SDK yang tersedia pada build environment atau build Flutter Web di pipeline sebelum deployment.
-4. Build command: `flutter build web --release --dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY`.
-5. Output Directory: `build/web`.
-6. Tambahkan `SUPABASE_URL` dan `SUPABASE_ANON_KEY` sebagai environment variables di Vercel. Pastikan perintah build meneruskan keduanya melalui `--dart-define`.
-7. `vercel.json` mengarahkan seluruh route aplikasi ke `index.html` agar route GoRouter tidak 404 saat halaman di-refresh.
+Pengujian digunakan untuk memeriksa fungsi aplikasi dan memastikan bagian yang diuji berjalan sesuai harapan.
 
-Catatan: Flutter SDK tidak otomatis tersedia pada semua build image Vercel. Gunakan build pipeline GitHub Actions yang memasang Flutter, lalu deploy folder `build/web` ke Vercel, atau gunakan build image yang telah dipastikan memiliki Flutter SDK.
+## Build Aplikasi Web
 
-## Struktur
-- `lib/main.dart` — halaman, routing, autentikasi, dan CRUD.
-- `supabase.sql` — enum, tabel, RLS, trigger status, dan data contoh.
-- `vercel.json` — rewrite untuk Flutter Web SPA.
+Untuk membuat versi produksi Flutter Web, jalankan:
 
-## Keamanan
-- Jangan pernah memasukkan `service_role` key ke aplikasi Flutter.
-- Gunakan hanya Supabase anon/public key di sisi klien.
-- RLS membatasi insert/update/delete hanya untuk user yang terdaftar di `admin_users`.
-- Tabel servis tidak menyimpan nama maupun nomor HP pelanggan.
+```bash
+flutter build web --release --dart-define=SUPABASE_URL=https://PROJECT_ID.sup
